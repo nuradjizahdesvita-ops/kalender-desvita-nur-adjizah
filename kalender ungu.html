@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Cute Purple Calendar 💜</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #f3e5f5;
+            --main-purple: #9c27b0;
+            --light-purple: #e1bee7;
+            --accent-purple: #7b1fa2;
+            --white: #ffffff;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background-color: var(--bg-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .calendar-container {
+            background: var(--white);
+            width: 350px;
+            border-radius: 30px;
+            box-shadow: 0 10px 25px rgba(156, 39, 176, 0.2);
+            padding: 20px;
+            border: 4px solid var(--light-purple);
+            text-align: center;
+        }
+
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .calendar-header h2 {
+            color: var(--main-purple);
+            margin: 0;
+            font-size: 1.5rem;
+        }
+
+        .nav-btn {
+            background: var(--light-purple);
+            border: none;
+            border-radius: 50%;
+            width: 35px;
+            height: 35px;
+            cursor: pointer;
+            color: var(--accent-purple);
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .nav-btn:hover {
+            background: var(--main-purple);
+            color: white;
+            transform: scale(1.1);
+        }
+
+        .weekdays {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            font-weight: bold;
+            color: var(--accent-purple);
+            margin-bottom: 10px;
+        }
+
+        .days {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 5px;
+        }
+
+        .day {
+            padding: 10px 0;
+            cursor: pointer;
+            border-radius: 12px;
+            transition: 0.2s;
+            color: #555;
+            font-weight: 500;
+        }
+
+        .day:hover {
+            background-color: var(--bg-color);
+            color: var(--main-purple);
+        }
+
+        .day.today {
+            background-color: var(--main-purple);
+            color: white;
+            font-weight: bold;
+            box-shadow: 0 4px 10px rgba(156, 39, 176, 0.4);
+        }
+
+        .day.empty {
+            cursor: default;
+        }
+
+        .footer-deco {
+            margin-top: 15px;
+            font-size: 0.8rem;
+            color: var(--main-purple);
+            opacity: 0.7;
+        }
+    </style>
+</head>
+<body>
+
+<div class="calendar-container">
+    <div class="calendar-header">
+        <button class="nav-btn" onclick="changeMonth(-1)">❮</button>
+        <h2 id="monthYear">Month Year</h2>
+        <button class="nav-btn" onclick="changeMonth(1)">❯</button>
+    </div>
+    
+    <div class="weekdays">
+        <div>Min</div><div>Sen</div><div>Sel</div><div>Rab</div><div>Kam</div><div>Jum</div><div>Sab</div>
+    </div>
+    
+    <div class="days" id="calendarDays">
+        </div>
+
+    <div class="footer-deco">✨ Stay Productive & Cute ✨</div>
+</div>
+
+<script>
+    let date = new Date();
+
+    function renderCalendar() {
+        const monthYear = document.getElementById('monthYear');
+        const calendarDays = document.getElementById('calendarDays');
+        
+        const monthNames = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", 
+                            "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
+        
+        monthYear.innerText = `${monthNames[date.getMonth()]} ${date.getFullYear()}`;
+        
+        calendarDays.innerHTML = "";
+
+        const firstDay = new Date(date.getFullYear(), date.getMonth(), 1).getDay();
+        const lastDay = new Date(date.getFullYear(), date.getMonth() + 1, 0).getDate();
+        
+        const today = new Date();
+
+        // Slot kosong untuk awal bulan
+        for (let i = 0; i < firstDay; i++) {
+            const emptyDiv = document.createElement('div');
+            emptyDiv.classList.add('day', 'empty');
+            calendarDays.appendChild(emptyDiv);
+        }
+
+        // Isi tanggal
+        for (let i = 1; i <= lastDay; i++) {
+            const dayDiv = document.createElement('div');
+            dayDiv.classList.add('day');
+            dayDiv.innerText = i;
+
+            if (i === today.getDate() && date.getMonth() === today.getMonth() && date.getFullYear() === today.getFullYear()) {
+                dayDiv.classList.add('today');
+            }
+
+            calendarDays.appendChild(dayDiv);
+        }
+    }
+
+    function changeMonth(step) {
+        date.setMonth(date.getMonth() + step);
+        renderCalendar();
+    }
+
+    renderCalendar();
+</script>
+
+</body>
+</html>
